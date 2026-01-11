@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Issued Books - Library System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="mb-3">
+        <a href="{{ url_for('dashboard', session_token=session_token) }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-arrow-left-right"></i> Currently Issued Books</h2>
+        <a href="{{ url_for('issue_book', session_token=session_token) }}" class="btn btn-warning">
+            <i class="bi bi-plus-circle"></i> Issue New Book
+        </a>
+    </div>
+    
+    <!-- Issued Books Table -->
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trans ID</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Member Name</th>
+                            <th>Phone</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if transactions %}
+                            {% for trans in transactions %}
+                            <tr>
+                                <td>{{ trans[0] }}</td>
+                                <td><strong>{{ trans[8] }}</strong></td>
+                                <td>{{ trans[9] }}</td>
+                                <td>{{ trans[11] }}</td>
+                                <td>{{ trans[13] }}</td>
+                                <td>{{ trans[3] }}</td>
+                                <td>
+                                    <span class="badge bg-info">{{ trans[4] }}</span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('return_book', transaction_id=trans[0], session_token=session_token) }}" 
+                                       class="btn btn-sm btn-success"
+                                       onclick="return confirm('Confirm book return?')">
+                                        <i class="bi bi-arrow-left-circle"></i> Return
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">
+                                    <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                                    <p class="mt-2">No books currently issued</p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer text-muted">
+            Total Issued: {{ transactions|length }} book(s)
+        </div>
+    </div>
+</div>
+{% endblock %}

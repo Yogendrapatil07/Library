@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Member History - Library System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="mb-3">
+        <a href="{{ url_for('members', session_token=session_token) }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Back to Members
+        </a>
+    </div>
+    
+    <div class="mb-4">
+        <h2><i class="bi bi-clock-history"></i> Borrowing History</h2>
+    </div>
+    
+    <!-- Member Info -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <strong>Member ID:</strong> {{ member.member_id }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Name:</strong> {{ member.name }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Email:</strong> {{ member.email }}
+                </div>
+                <div class="col-md-3">
+                    <strong>Type:</strong> <span class="badge bg-primary">{{ member.member_type }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- History Table -->
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trans ID</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Fine</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if history %}
+                            {% for record in history %}
+                            <tr>
+                                <td>{{ record[0] }}</td>
+                                <td><strong>{{ record[8] }}</strong></td>
+                                <td>{{ record[9] }}</td>
+                                <td>{{ record[3] }}</td>
+                                <td>{{ record[4] }}</td>
+                                <td>
+                                    {% if record[5] %}
+                                        {{ record[5] }}
+                                    {% else %}
+                                        <span class="text-muted">Not Returned</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if record[6] > 0 %}
+                                        <span class="text-danger">₹{{ record[6] }}</span>
+                                    {% else %}
+                                        ₹0
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if record[7] == 'Issued' %}
+                                        <span class="badge bg-warning">{{ record[7] }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success">{{ record[7] }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">
+                                    <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                                    <p class="mt-2">No borrowing history</p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer text-muted">
+            Total Transactions: {{ history|length }}
+        </div>
+    </div>
+</div>
+{% endblock %}

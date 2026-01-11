@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Overdue Books - Library System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="mb-3">
+        <a href="{{ url_for('dashboard', session_token=session_token) }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-danger"><i class="bi bi-exclamation-triangle"></i> Overdue Books</h2>
+    </div>
+    
+    {% if transactions %}
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-circle"></i> 
+        <strong>{{ transactions|length }}</strong> book(s) are overdue. Fine: ₹5 per day
+    </div>
+    {% endif %}
+    
+    <!-- Overdue Books Table -->
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Trans ID</th>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Member Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Due Date</th>
+                            <th>Days Overdue</th>
+                            <th>Fine</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if transactions %}
+                            {% for trans in transactions %}
+                            <tr class="table-danger">
+                                <td>{{ trans[0] }}</td>
+                                <td><strong>{{ trans[8] }}</strong></td>
+                                <td>{{ trans[9] }}</td>
+                                <td>{{ trans[10] }}</td>
+                                <td>{{ trans[11] }}</td>
+                                <td>{{ trans[12] }}</td>
+                                <td>{{ trans[4] }}</td>
+                                <td><strong class="text-danger">{{ trans[14] }}</strong></td>
+                                <td><strong class="text-danger">₹{{ trans[14] * 5 }}</strong></td>
+                                <td>
+                                    <a href="{{ url_for('return_book', transaction_id=trans[0], session_token=session_token) }}" 
+                                       class="btn btn-sm btn-danger"
+                                       onclick="return confirm('Confirm book return? Fine will be calculated.')">
+                                        <i class="bi bi-arrow-left-circle"></i> Return
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="10" class="text-center text-muted">
+                                    <i class="bi bi-check-circle" style="font-size: 3rem; color: green;"></i>
+                                    <p class="mt-2">No overdue books - Great!</p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% if transactions %}
+        <div class="card-footer text-danger">
+            <strong>Total Overdue: {{ transactions|length }} book(s)</strong>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

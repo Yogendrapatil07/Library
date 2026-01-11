@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login - Library System</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 50px;
+            background: #667eea;
+            color: white;
+        }
+        .test-box {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            display: none;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>🧪 Library System - Login Test</h1>
+        <p>Click the button below to test the login:</p>
+        
+        <button onclick="testLogin()">🚀 TEST LOGIN</button>
+        <button onclick="openDashboard()">📊 OPEN DASHBOARD DIRECTLY</button>
+        <button onclick="window.location.href='http://localhost:5000'">🏠 GO TO APP</button>
+        
+        <div id="result" class="result"></div>
+        
+        <h3>Manual Test:</h3>
+        <ol>
+            <li>Open: <a href="http://localhost:5000" target="_blank">http://localhost:5000</a></li>
+            <li>You should see a purple login screen</li>
+            <li>Username: <code>admin</code></li>
+            <li>Password: <code>admin123</code></li>
+            <li>Click LOGIN button</li>
+            <li>You should see the dashboard!</li>
+        </ol>
+    </div>
+    
+    <script>
+        function testLogin() {
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            result.className = 'result';
+            result.innerHTML = '⏳ Testing login...';
+            
+            fetch('http://localhost:5000/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'username=admin&password=admin123',
+                credentials: 'include'
+            })
+            .then(response => {
+                if (response.ok) {
+                    result.className = 'result success';
+                    result.innerHTML = '✅ Login successful! Opening dashboard...';
+                    setTimeout(() => {
+                        window.location.href = 'http://localhost:5000/dashboard';
+                    }, 1000);
+                } else {
+                    result.className = 'result error';
+                    result.innerHTML = '❌ Login failed. Check server logs.';
+                }
+            })
+            .catch(error => {
+                result.className = 'result error';
+                result.innerHTML = '❌ Error: ' + error.message;
+            });
+        }
+        
+        function openDashboard() {
+            window.location.href = 'http://localhost:5000/dashboard';
+        }
+    </script>
+</body>
+</html>

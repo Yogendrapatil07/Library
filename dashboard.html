@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Library System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    
+    {% if report %}
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1">Total Books</h6>
+                            <h2 class="mb-0">{{ report['Total Books (Unique)'] }}</h2>
+                        </div>
+                        <i class="bi bi-book-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1">Available Books</h6>
+                            <h2 class="mb-0">{{ report['Available Books'] }}</h2>
+                        </div>
+                        <i class="bi bi-check-circle-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1">Currently Issued</h6>
+                            <h2 class="mb-0">{{ report['Currently Issued'] }}</h2>
+                        </div>
+                        <i class="bi bi-arrow-left-right" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-white bg-danger shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1">Overdue Books</h6>
+                            <h2 class="mb-0">{{ report['Overdue Books'] }}</h2>
+                        </div>
+                        <i class="bi bi-exclamation-triangle-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1">Total Members</h6>
+                            <h2 class="mb-0">{{ report['Total Members'] }}</h2>
+                        </div>
+                        <i class="bi bi-people-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-white bg-secondary shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1">Active Members</h6>
+                            <h2 class="mb-0">{{ report['Active Members'] }}</h2>
+                        </div>
+                        <i class="bi bi-person-check-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-white bg-dark shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1">Total Copies</h6>
+                            <h2 class="mb-0">{{ report['Total Copies'] }}</h2>
+                        </div>
+                        <i class="bi bi-collection-fill" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-white" style="background-color: #6610f2;">
+                <div class="card-body shadow">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase mb-1">Fines Collected</h6>
+                            <h2 class="mb-0">{{ report['Total Fines Collected'] }}</h2>
+                        </div>
+                        <i class="bi bi-currency-rupee" style="font-size: 3rem; opacity: 0.5;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-clock-history"></i> Quick Actions</h5>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a href="{{ url_for('add_book', session_token=session_token) }}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Add Book
+                        </a>
+                        <a href="{{ url_for('add_member', session_token=session_token) }}" class="btn btn-success">
+                            <i class="bi bi-person-plus"></i> Add Member
+                        </a>
+                        <a href="{{ url_for('issue_book', session_token=session_token) }}" class="btn btn-warning">
+                            <i class="bi bi-arrow-right-circle"></i> Issue Book
+                        </a>
+                        <a href="{{ url_for('overdue_books', session_token=session_token) }}" class="btn btn-danger">
+                            <i class="bi bi-exclamation-circle"></i> View Overdue
+                        </a>
+                        <a href="{{ url_for('reports', session_token=session_token) }}" class="btn btn-info">
+                            <i class="bi bi-graph-up"></i> View Reports
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i> No dashboard data available. Please check the system.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

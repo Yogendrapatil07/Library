@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Reports - Library System{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <div class="mb-3">
+        <a href="{{ url_for('dashboard', session_token=session_token) }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+    
+    <h2 class="mb-4"><i class="bi bi-graph-up"></i> Reports & Analytics</h2>
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Export Data</h5>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ url_for('export_report', data_type='books', session_token=session_token) }}" class="btn btn-primary">
+                    <i class="bi bi-download"></i> Export Books
+                </a>
+                <a href="{{ url_for('export_report', data_type='members', session_token=session_token) }}" class="btn btn-success">
+                    <i class="bi bi-download"></i> Export Members
+                </a>
+                <a href="{{ url_for('export_report', data_type='transactions', session_token=session_token) }}" class="btn btn-warning">
+                    <i class="bi bi-download"></i> Export Transactions
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-4 shadow">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Summary Report</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% for key, value in summary.items() %}
+                {% if key != 'Generated On' %}
+                <div class="col-md-3 mb-3">
+                    <div class="border p-3 rounded text-center">
+                        <h4 class="text-primary">{{ value }}</h4>
+                        <small class="text-muted">{{ key }}</small>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Books by Category</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead><tr><th>Category</th><th>Books</th><th>Copies</th></tr></thead>
+                        <tbody>
+                            {% for cat in category_data %}
+                            <tr><td>{{ cat[0] }}</td><td>{{ cat[1] }}</td><td>{{ cat[2] }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Most Issued Books</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead><tr><th>Rank</th><th>Title</th><th>Count</th></tr></thead>
+                        <tbody>
+                            {% for book in popular_books %}
+                            <tr><td>{{ loop.index }}</td><td>{{ book[0] }}</td><td>{{ book[2] }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

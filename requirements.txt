@@ -1,0 +1,13 @@
+# Library Automation System - Requirements
+# Python 3.7+ required
+
+# Web Framework
+Flask>=2.3.0
+
+# GUI Framework (for desktop version)
+customtkinter>=5.2.0
+
+# Database (SQLite3 comes with Python standard library)
+
+# Optional: For better theme support
+darkdetect>=0.8.0

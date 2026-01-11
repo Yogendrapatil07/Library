@@ -1,0 +1,19 @@
+Book ID,Title,Author,ISBN,Category,Quantity,Available,Added Date
+2,1984,George Orwell,978-0-452-28423-4,Fiction,4,3,2025-11-08 05:30:18
+5,A Brief History of Time,Stephen Hawking,978-0-553-38016-3,Science,4,2,2025-11-08 05:30:18
+7,Clean Code,Robert C. Martin,978-0-13-235088-4,Technology,5,4,2025-11-08 05:30:18
+11,Harry Potter and the Philosopher's Stone,J.K. Rowling,978-0-7475-3269-9,Children,6,5,2025-11-08 05:30:18
+13,Introduction to Algorithms,Thomas H. Cormen,978-0-262-03384-8,Technology,3,3,2025-11-08 05:30:18
+4,Pride and Prejudice,Jane Austen,978-0-14-143951-8,Fiction,3,3,2025-11-08 05:30:18
+19,Red Foart,Shiv Kumar,35,History,51,50,2025-11-23 03:36:30
+9,Sapiens,Yuval Noah Harari,978-0-06-231609-7,History,4,4,2025-11-08 05:30:18
+15,Steve Jobs,Walter Isaacson,978-1-4516-4853-9,Biography,3,3,2025-11-08 05:30:18
+14,The Art of War,Sun Tzu,978-1-59030-943-7,History,2,2,2025-11-08 05:30:18
+3,The Great Gatsby,F. Scott Fitzgerald,978-0-7432-7356-5,Fiction,3,3,2025-11-08 05:30:18
+12,The Hobbit,J.R.R. Tolkien,978-0-547-92822-7,Fiction,4,4,2025-11-08 05:30:18
+8,The Pragmatic Programmer,Andrew Hunt,978-0-13-595705-9,Technology,3,3,2025-11-08 05:30:18
+6,The Selfish Gene,Richard Dawkins,978-0-19-929114-4,Science,2,2,2025-11-08 05:30:18
+10,The Wright Brothers,David McCullough,978-1-4767-2874-2,Biography,2,2,2025-11-08 05:30:18
+1,To Kill a Mockingbird,Harper Lee,978-0-06-112008-4,Fiction,5,5,2025-11-08 05:30:18
+16,dg,iiu,uy,Children,1,1,2025-11-13 18:28:12
+18,kkk,kk,666,Technology,1,1,2025-11-13 18:37:07

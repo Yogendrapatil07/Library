@@ -1,0 +1,122 @@
+================================================================================
+           LIBRARY AUTOMATION SYSTEM - INSTALLATION GUIDE
+================================================================================
+
+📋 PREREQUISITES
+----------------
+- Windows OS
+- Python 3.7 or higher
+
+📥 INSTALLATION STEPS
+---------------------
+
+Step 1: Verify Python Installation
+-----------------------------------
+Open Command Prompt and run:
+    python --version
+
+You should see Python 3.7 or higher.
+If not, download and install Python from: https://www.python.org/downloads/
+
+Step 2: Open Project Folder
+----------------------------
+Open Command Prompt and navigate to the project folder:
+    cd c:\Users\sumit\OneDrive\Desktop\Libraryyy
+
+Step 3: Install Dependencies
+-----------------------------
+Run the following command:
+    pip install -r requirements.txt
+
+This will install CustomTkinter (the GUI library).
+
+Step 4: Run the Application
+----------------------------
+Start the application with:
+    python main.py
+
+The database will be created automatically on first run.
+
+🔐 DEFAULT LOGIN CREDENTIALS
+-----------------------------
+Username: admin
+Password: admin123
+
+⚡ QUICK TEST WITH SAMPLE DATA (OPTIONAL)
+-----------------------------------------
+To populate the database with sample books and members for testing:
+    python sample_data.py
+
+This will add:
+- 15 sample books across different categories
+- 10 sample members
+- 5 sample book issues
+
+📚 USAGE
+--------
+1. Login with admin credentials
+2. Navigate using the sidebar menu:
+   - Dashboard: View statistics
+   - Books: Manage books (Add/Edit/Delete/Search)
+   - Members: Manage members (Add/Edit/Delete/Search)
+   - Issue/Return: Issue and return books
+   - Reports: Generate reports and export data
+
+🔧 TROUBLESHOOTING
+------------------
+
+Problem: "pip is not recognized"
+Solution: Use "python -m pip install -r requirements.txt"
+
+Problem: "customtkinter not found"
+Solution: Run "pip install customtkinter"
+
+Problem: Application crashes on startup
+Solution: 
+1. Delete library.db file (if it exists)
+2. Restart the application
+
+Problem: GUI looks strange
+Solution: Update customtkinter with "pip install --upgrade customtkinter"
+
+📁 PROJECT FILES
+----------------
+main.py                  - Main entry point (START HERE)
+config.py                - Configuration settings
+db.py                    - Database operations
+models.py                - Data models
+book_manager.py          - Book operations
+member_manager.py        - Member operations
+transaction_manager.py   - Issue/Return operations
+auth.py                  - Authentication
+reports.py               - Report generation
+gui.py                   - Main GUI
+gui_transactions.py      - Transactions interface
+gui_reports.py           - Reports interface
+sample_data.py           - Sample data generator
+requirements.txt         - Dependencies
+README.md                - Full documentation
+QUICK_START.md          - Quick start guide
+
+⚙️ CUSTOMIZATION
+----------------
+Edit config.py to change:
+- FINE_PER_DAY = 5 (fine amount per day)
+- DEFAULT_LOAN_PERIOD = 14 (days)
+- MAX_BOOKS_PER_MEMBER = 3
+- BOOK_CATEGORIES and MEMBER_TYPES
+
+💾 BACKUP
+---------
+Important: Backup the library.db file regularly!
+It contains all your data (books, members, transactions).
+
+📞 SUPPORT
+----------
+For more details, refer to:
+- README.md (comprehensive documentation)
+- QUICK_START.md (quick tutorial)
+
+================================================================================
+                           HAPPY LIBRARY MANAGEMENT! 📚
+================================================================================
